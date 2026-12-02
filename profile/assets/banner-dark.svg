@@ -25,11 +25,11 @@
       <circle cx="1095" cy="117" r="4.5" fill="#8bbacb"/>
     </g>
     <g transform="translate(74 92) scale(1.375)">
-      <rect x=".5" y=".5" width="127" height="127" rx="22" fill="#ddaf75" stroke="#3d4b58"/>
+      <rect x=".5" y=".5" width="127" height="127" rx="22" fill="#efe9df" stroke="#3d4b58"/>
       <path fill="#0f1c27" d="M20 101 56 25h16l36 76H88L64 47l-25 54z"/>
       <g transform="translate(32 82) rotate(34) scale(.64) translate(-24 -105)">
-        <path fill="#82521f" stroke="#ddaf75" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" d="m24 105 15-32c8-18 22-32 39-41l28-12-8 26-20 12 16-2c-3 11-11 20-22 24l-14 2 9 4c-9 5-19 7-29 6l-7 13z"/>
-        <path fill="none" stroke="#ddaf75" stroke-width="4.5" stroke-linecap="round" d="M37 92c12-21 28-37 47-49"/>
+        <path fill="#8e5e37" stroke="#efe9df" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" d="m24 105 15-32c8-18 22-32 39-41l28-12-8 26-20 12 16-2c-3 11-11 20-22 24l-14 2 9 4c-9 5-19 7-29 6l-7 13z"/>
+        <path fill="none" stroke="#efe9df" stroke-width="4.5" stroke-linecap="round" d="M37 92c12-21 28-37 47-49"/>
       </g>
     </g>
     <g transform="translate(297 105)" fill="#efe9df" aria-label="AVIARY">
