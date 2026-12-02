@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img">
+  <title>Aviary — Стриж</title>
+  <rect width="128" height="128" fill="#0f1c27"/>
+  <path fill="#efe9df" d="M18 88 43 66c2-16-3-31-16-44 21 4 39 16 51 34l10-8c6-4 13-4 18 0l7 6-11 4C89 75 73 85 54 86l-25 16 5-15z"/>
+  <path fill="#ddaf75" d="M18 88 43 66c10 3 23-2 35-10-10 17-27 27-44 31z"/>
+</svg>
