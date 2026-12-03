@@ -39,6 +39,14 @@
       { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
     ]
   },
+  "component-telegram": {
+    "fields": ["component-telegram.module", "host.module", "product.fixtureRepository"],
+    "exceptions": [
+      { "file": "HOST_UI_PIN.json", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Historical SDK source identity; the CI checkout address is projected separately." },
+      { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
+      { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
+    ]
+  },
   "contracts": {
     "fields": ["contracts.module"],
     "exceptions": [
