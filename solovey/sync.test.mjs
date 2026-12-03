@@ -39,6 +39,15 @@ test('one owner change moves only managed URLs and module fetch paths', () => {
     'host.module': 'github.com/ExampleNewOwner/solovey-host',
     'product.module': 'github.com/ExampleNewOwner/solovey-ui',
   })
+  const productBefore = project(registry, consumers.product.fields)
+  const productAfter = project(future, consumers.product.fields)
+  assert.notEqual(productBefore.registryProjectionSHA256, productAfter.registryProjectionSHA256)
+  const changes = Object.keys(productBefore.references).filter(key => productBefore.references[key] !== productAfter.references[key])
+  const coreIDs = ['extended-core', 'official-core', 'sing', 'sing-quic', 'sing-anytls']
+  assert.deepEqual(changes.sort(), ['product.image', 'product.web',
+    ...coreIDs.flatMap(id => [`${id}.fetchModule`, `${id}.web`]),
+  ].sort())
+  assert.deepEqual(productAfter, project(future, [...consumers.product.fields].reverse()))
 })
 
 test('onboarding and a reviewed endpoint exception leave unrelated consumer pins exact', () => {
@@ -47,6 +56,7 @@ test('onboarding and a reviewed endpoint exception leave unrelated consumer pins
   future.sources.push({ id: 'new-public-source', repo: 'solovey-new-public-source' })
   validateRegistry(future)
   assert.deepEqual(project(future, fields), project(registry, fields))
+  assert.deepEqual(project(future, consumers.product.fields), project(registry, consumers.product.fields))
   assert.equal(get(future, 'fallback-pages').repository, 'AnotherOwner/solovey-fallback-pages')
   assert.equal(get(future, 'new-public-source').repository, `${registry.owner}/solovey-new-public-source`)
 })
