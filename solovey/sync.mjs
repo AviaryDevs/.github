@@ -62,7 +62,7 @@ function projectionPlan(registry, consumers, checkout) {
   return { ...checkout, consumer, filename, actual, expected, changed: actual.replaceAll('\r\n', '\n') !== expected }
 }
 
-function guard(registry, item) {
+function guard(registry, checkedIn, item) {
   const { root, id, source, consumer } = item
   const issues = []
   const exceptions = new Map()
@@ -75,9 +75,10 @@ function guard(registry, item) {
   }
   const upstreamSlugs = new Set()
   const upstreamModules = new Set()
-  const managedOwners = new Set([registry.owner, ...registry.legacyOwners].map(o => o.toLowerCase()))
+  const ownerNames = config => [config.owner, ...config.legacyOwners,
+    ...config.sources.flatMap(source => source.location ? [source.location.owner] : [])]
+  const managedOwners = new Set([...ownerNames(registry), ...ownerNames(checkedIn)].map(o => o.toLowerCase()))
   for (const s of registry.sources) {
-    if (s.location) managedOwners.add(s.location.owner.toLowerCase())
     if (s.go && s.go !== 'native') {
       const moduleSlug = s.go.module.slice('github.com/'.length)
       upstreamSlugs.add(moduleSlug.toLowerCase()).add(s.go.upstream.toLowerCase())
@@ -161,7 +162,7 @@ function main() {
     }
   } else {
     const issues = plans.flatMap(p => [
-      ...(p.changed ? [`${p.id}: ${projectionFile} missing or stale; run --diff`] : []), ...guard(registry, p),
+      ...(p.changed ? [`${p.id}: ${projectionFile} missing or stale; run --diff`] : []), ...guard(registry, checkedIn, p),
     ])
     if (issues.length) throw new Error(issues.join('\n'))
     console.log(`${plans.map(p => p.id).join(', ')}: projections and active references verified`)
