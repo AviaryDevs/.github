@@ -18,7 +18,7 @@
     { "id": "contracts", "repo": "solovey-contracts", "go": "native" },
     { "id": "extended-core", "repo": "sing-box-extended", "go": { "module": "github.com/sagernet/sing-box", "upstream": "shtorm-7/sing-box-extended" } },
     { "id": "fallback-pages", "repo": "solovey-fallback-pages" },
-    { "id": "frontend", "repo": "solovey-frontend", "location": { "owner": "MalenkiySolovey", "reason": "Independent SDK checkouts need the live owner until the Frontend transfer is verified." } },
+    { "id": "frontend", "repo": "solovey-frontend" },
     { "id": "host", "repo": "solovey-host", "go": "native" },
     { "id": "node", "repo": "solovey-node", "go": "native" },
     { "id": "official-core", "repo": "sing-box", "go": { "module": "github.com/sagernet/sing-box", "upstream": "SagerNet/sing-box" } },
