@@ -28,12 +28,19 @@ export function validateRegistry(registry) {
   assert.ok(Array.isArray(registry.sources) && registry.sources.length, 'sources must be a nonempty array')
   const managedOwners = new Set(owners)
   for (const source of registry.sources) {
-    fields(source, ['id', 'repo', 'location', 'go', 'container'], 'source')
+    fields(source, ['id', 'repo', 'location', 'fixtureLocation', 'go', 'container'], 'source')
     if (Object.hasOwn(source, 'location')) {
       fields(source.location, ['owner', 'reason'], source.id)
       assert.match(source.location.owner, owner, `${source.id}: invalid owner override`)
       assert.ok(typeof source.location.reason === 'string' && source.location.reason.trim(), `${source.id}: missing override rationale`)
       managedOwners.add(source.location.owner.toLowerCase())
+    }
+    if (Object.hasOwn(source, 'fixtureLocation')) {
+      const fixture = source.fixtureLocation
+      fields(fixture, ['owner', 'reason'], `${source.id} fixture`)
+      assert.ok(typeof fixture.owner === 'string' && registry.legacyOwners.includes(fixture.owner),
+        `${source.id}: fixture owner must be a registered legacy owner`)
+      assert.ok(typeof fixture.reason === 'string' && fixture.reason.trim(), `${source.id}: missing fixture override rationale`)
     }
   }
   const ids = new Set()
@@ -58,11 +65,14 @@ export function validateRegistry(registry) {
 
 export function locations(registry, source) {
   const repository = `${source.location?.owner ?? registry.owner}/${source.repo}`
+  const fixtureRepository = source.fixtureLocation ? `${source.fixtureLocation.owner}/${source.repo}` : repository
   const fetchPath = `${registry.forge}/${repository}`
   const web = `https://${fetchPath}`
   const api = `https://api.github.com/repos/${repository}`
   return {
     repository,
+    fixtureRepository,
+    fixtureRaw: `https://raw.githubusercontent.com/${fixtureRepository}`,
     web,
     api,
     git: `${web}.git`,

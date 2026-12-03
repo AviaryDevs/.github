@@ -61,6 +61,25 @@ test('onboarding and a reviewed endpoint exception leave unrelated consumer pins
   assert.equal(get(future, 'new-public-source').repository, `${registry.owner}/solovey-new-public-source`)
 })
 
+test('historical fixture checkout is independent of canonical module and release endpoints', () => {
+  const stage = structuredClone(registry)
+  const product = stage.sources.find(source => source.id === 'product')
+  const old = 'FixtureLegacyOwner'
+  stage.legacyOwners.push(old)
+  product.fixtureLocation = { owner: old, reason: 'An exact historical checkout is still hosted there.' }
+  validateRegistry(stage)
+  const selects = ['product.fixtureRepository', 'product.fixtureRaw']
+  assert.equal(get(stage, 'product').fixtureRaw, `https://raw.githubusercontent.com/${old}/solovey-ui`)
+  assert.equal(get(stage, 'product').repository, `${stage.owner}/solovey-ui`)
+  assert.deepEqual(project({ ...stage, owner: 'NextExampleOwner' }, selects), project(stage, selects))
+  product.fixtureLocation.owner = 'UnregisteredOwner'
+  assert.throws(() => validateRegistry(stage), /registered legacy owner/)
+  delete product.fixtureLocation
+  validateRegistry(stage)
+  assert.equal(get(stage, 'product').fixtureRepository, get(stage, 'product').repository)
+  assert.deepEqual(project(stage, consumers.product.fields), project(registry, consumers.product.fields))
+})
+
 test('invalid authorities, duplicate source identities, and out-of-contract values fail closed', () => {
   for (const change of [
     s => { s.forge = 'elsewhere.invalid' },
