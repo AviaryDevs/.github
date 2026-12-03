@@ -34,6 +34,11 @@ test('one owner change moves only managed URLs and module fetch paths', () => {
   assert.notEqual(get(future, 'official-core').repository, get(future, 'extended-core').repository)
   assert.deepEqual(project(future, ['extended-core.module', 'official-core.upstream']),
     project(registry, ['official-core.upstream', 'extended-core.module']))
+  assert.deepEqual(project(future, consumers.host.fields).references, {
+    __proto__: null,
+    'host.module': 'github.com/ExampleNewOwner/solovey-host',
+    'product.module': 'github.com/ExampleNewOwner/solovey-ui',
+  })
 })
 
 test('onboarding and a reviewed endpoint exception leave unrelated consumer pins exact', () => {
@@ -90,6 +95,7 @@ test('CLI diff is read-only, writes are scoped and idempotent, drift check fails
   const doc = path.join(root, 'README.md')
   fs.appendFileSync(doc, 'https://github.com/SagerNet/sing-box\n')
   fs.appendFileSync(doc, `https://github.com/${get(registry, 'contracts').repository.toLowerCase()}\n`)
+  fs.appendFileSync(doc, `${get(registry, 'contracts').repository}\n`)
   fs.writeFileSync(path.join(root, '.github', 'workflows', 'conformance.yml'), 'name: fixture\n')
   git('add', '.')
   git('commit', '--quiet', '-m', 'Synthetic source checkout')
@@ -118,7 +124,9 @@ test('CLI diff is read-only, writes are scoped and idempotent, drift check fails
   assert.equal(planned.status, 0, planned.stderr)
   assert.match(planned.stdout, /github\.com\/ExampleNewOwner\/solovey-contracts/)
   assert.deepEqual(fs.readFileSync(pin), projected)
-  assert.match(run('--check', '--registry', future).stderr, /missing or stale/)
+  const drift = run('--check', '--registry', future)
+  assert.match(drift.stderr, /missing or stale/)
+  assert.ok(drift.stderr.includes(`unexpected ${get(registry, 'contracts').repository} (`), drift.stderr)
   assert.match(run('--write', '--registry', future).stderr, /has local edits/)
   assert.deepEqual(fs.readFileSync(pin), projected)
 

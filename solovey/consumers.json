@@ -9,5 +9,13 @@
       { "file": "tools/verify-source.mjs", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Assertion of immutable source attribution." },
       { "file": "tools/verify-source.mjs", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Assertion of frozen JSON Schema identifier." }
     ]
+  },
+  "host": {
+    "fields": ["host.module", "product.module"],
+    "exceptions": [
+      { "file": "NOTICE", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
+      { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 33, "reason": "Immutable extraction and attribution evidence." },
+      { "file": "provenance/module-path-transition.json", "reference": "github.com/MalenkiySolovey/solovey-host", "count": 1, "reason": "Original import identity for byte-exact verification of the extraction record." }
+    ]
   }
 }
