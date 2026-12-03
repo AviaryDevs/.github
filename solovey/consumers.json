@@ -1,4 +1,13 @@
 {
+  "backend": {
+    "fields": ["backend.module", "contracts.module", "host.module", "node.module", "product.module"],
+    "exceptions": [
+      { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
+      { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." },
+      { "file": "tools/verify-source.mjs", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable Product checkout identity used to verify the original extraction." },
+      { "file": "tools/verify-source.mjs", "reference": "github.com/MalenkiySolovey/solovey-backend", "count": 1, "reason": "Original export import identity, used only for reconstructing and verifying immutable historical bytes." }
+    ]
+  },
   "contracts": {
     "fields": ["contracts.module"],
     "exceptions": [
