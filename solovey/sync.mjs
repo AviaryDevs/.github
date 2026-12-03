@@ -107,7 +107,10 @@ function guard(registry, checkedIn, item) {
       const isGoPath = host?.toLowerCase() === 'github.com/' && !protocol
       const isImage = host?.toLowerCase() === 'ghcr.io/'
       const validUpstream = !isImage && (isGoPath ? upstreamModules.has(reference) : upstreamSlugs.has(slug.toLowerCase()))
-      const valid = protocol.toLowerCase() !== 'http://' && (validUpstream || (paths && (isImage ? paths.image === reference : isGoPath ?
+      const projectedFixture = paths && file === projectionFile && ((!host && reference === paths.fixtureRepository &&
+        consumer.fields.includes(`${entry.id}.fixtureRepository`)) || (host?.toLowerCase() === 'raw.githubusercontent.com/' &&
+        `https://${reference}` === paths.fixtureRaw && consumer.fields.includes(`${entry.id}.fixtureRaw`)))
+      const valid = protocol.toLowerCase() !== 'http://' && (validUpstream || projectedFixture || (paths && (isImage ? paths.image === reference : isGoPath ?
         paths.fetchModule === reference : paths.repository.toLowerCase() === slug.toLowerCase())))
       if (valid) continue
       const exception = exceptions.get(`${file}\0${reference}`)

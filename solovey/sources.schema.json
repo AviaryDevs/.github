@@ -20,10 +20,8 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
           "repo": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$", "not": { "pattern": "\\.git$" } },
-          "location": {
-            "type": "object", "additionalProperties": false, "required": ["owner", "reason"],
-            "properties": { "owner": { "$ref": "#/$defs/owner" }, "reason": { "type": "string", "minLength": 1 } }
-          },
+          "location": { "$ref": "#/$defs/location" },
+          "fixtureLocation": { "$ref": "#/$defs/location" },
           "go": {
             "oneOf": [
               { "const": "native" },
@@ -42,6 +40,10 @@
     }
   },
   "$defs": {
-    "owner": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$" }
+    "owner": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$" },
+    "location": {
+      "type": "object", "additionalProperties": false, "required": ["owner", "reason"],
+      "properties": { "owner": { "$ref": "#/$defs/owner" }, "reason": { "type": "string", "minLength": 1 } }
+    }
   }
 }
