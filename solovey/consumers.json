@@ -1,0 +1,13 @@
+{
+  "contracts": {
+    "fields": ["contracts.module"],
+    "exceptions": [
+      { "file": "README.md", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit with extraction commit." },
+      { "file": "README.ru.md", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit with extraction commit." },
+      { "file": "SOURCE_PROVENANCE.json", "reference": "MalenkiySolovey/solovey-ui", "count": 2, "reason": "Immutable source and license attribution." },
+      { "file": "management/v1/schema.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Frozen JSON Schema identifier, not a source endpoint." },
+      { "file": "tools/verify-source.mjs", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Assertion of immutable source attribution." },
+      { "file": "tools/verify-source.mjs", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Assertion of frozen JSON Schema identifier." }
+    ]
+  }
+}
