@@ -22,6 +22,7 @@
   "component-import-xui": {
     "fields": ["backend.module", "component-import-xui.module", "contracts.module", "frontend.repository", "host.module"],
     "exceptions": [
+      { "file": "HOST_UI_PIN.json", "reference": "MalenkiySolovey/solovey-frontend", "count": 1, "reason": "Immutable historical SDK producer identity. The checkout address is projected separately." },
       { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
       { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
     ]
@@ -37,6 +38,7 @@
   "component-paid-subscriptions": {
     "fields": ["component-paid-subscriptions.module", "frontend.repository"],
     "exceptions": [
+      { "file": "HOST_UI_PIN.json", "reference": "MalenkiySolovey/solovey-frontend", "count": 1, "reason": "Immutable historical SDK producer identity. The checkout address is projected separately." },
       { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
       { "file": "README.md", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original export attribution with extraction commit." },
       { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
@@ -78,6 +80,26 @@
       { "file": "management/v1/schema.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Frozen JSON Schema identifier, not a source endpoint." },
       { "file": "tools/verify-source.mjs", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Assertion of immutable source attribution." },
       { "file": "tools/verify-source.mjs", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Assertion of frozen JSON Schema identifier." }
+    ]
+  },
+  "frontend": {
+    "fields": [
+      "component-blockcheck.module", "component-fallback-html.module", "component-import-xui.module",
+      "component-observability-extra.module", "component-paid-subscriptions.module", "component-remote-outbound-subscriptions.module",
+      "component-server-protection.module", "component-telegram.module", "component-zapret.module",
+      "frontend.repository", "product.fixtureRaw", "product.fixtureRepository"
+    ],
+    "exceptions": [
+      { "file": "NOTICE.md", "reference": "github.com/MalenkiySolovey/sing-box", "count": 1, "reason": "Historical license and source attribution." },
+      { "file": "NOTICE.md", "reference": "github.com/MalenkiySolovey/sing-quic", "count": 1, "reason": "Historical license and source attribution." },
+      { "file": "NOTICE.md", "reference": "github.com/MalenkiySolovey/sing-anytls", "count": 1, "reason": "Historical license and source attribution." },
+      { "file": "NOTICE.md", "reference": "github.com/MalenkiySolovey/sing-box-extended", "count": 1, "reason": "Historical license and source attribution." },
+      { "file": "NOTICE.md", "reference": "MalenkiySolovey/sing-quic", "count": 1, "reason": "Historical license and source attribution." },
+      { "file": "NOTICE.md", "reference": "github.com/MalenkiySolovey/sing", "count": 1, "reason": "Historical license and source attribution." },
+      { "file": "provenance/source-origin.json", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable original export identity." },
+      { "file": "qualification/inputs.json", "reference": "raw.githubusercontent.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original admission record; the actual download endpoint is projected." },
+      { "file": "qualification/inputs.json", "reference": "github.com/MalenkiySolovey/solovey-backend", "count": 1, "reason": "Exact Backend pin owned by the historical browser fixture." },
+      { "file": "src/views/Donations.vue", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 2, "reason": "Current Product and issue tracker remain at this address until Product distribution continuity is verified." }
     ]
   },
   "host": {
