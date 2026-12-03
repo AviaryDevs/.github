@@ -8,6 +8,9 @@
       { "file": "tools/verify-source.mjs", "reference": "github.com/MalenkiySolovey/solovey-backend", "count": 1, "reason": "Original export import identity, used only for reconstructing and verifying immutable historical bytes." }
     ]
   },
+  "component-blockcheck": {
+    "fields": ["component-blockcheck.module", "host.module"]
+  },
   "component-fallback-html": {
     "fields": ["component-fallback-html.module", "fallback-pages.raw", "host.module", "product.fixtureRepository"],
     "exceptions": [
@@ -62,6 +65,9 @@
       { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
       { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
     ]
+  },
+  "component-zapret": {
+    "fields": ["component-zapret.module", "host.module"]
   },
   "contracts": {
     "fields": ["contracts.module"],
