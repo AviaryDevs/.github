@@ -44,7 +44,9 @@ test('one owner change moves only managed URLs and module fetch paths', () => {
   assert.notEqual(productBefore.registryProjectionSHA256, productAfter.registryProjectionSHA256)
   const changes = Object.keys(productBefore.references).filter(key => productBefore.references[key] !== productAfter.references[key])
   const coreIDs = ['extended-core', 'official-core', 'sing', 'sing-quic', 'sing-anytls']
-  assert.deepEqual(changes.sort(), ['product.image', 'product.web',
+  const nativeIDs = registry.sources.filter(s => s.go === 'native').map(s => s.id)
+  assert.deepEqual(changes.sort(), ['frontend.repository', 'product.image', 'product.web',
+    ...nativeIDs.map(id => `${id}.module`),
     ...coreIDs.flatMap(id => [`${id}.fetchModule`, `${id}.web`]),
   ].sort())
   assert.deepEqual(productAfter, project(future, [...consumers.product.fields].reverse()))
@@ -110,6 +112,18 @@ test('CLI diff is read-only, writes are scoped and idempotent, drift check fails
   const root = fixturePath('contracts')
   const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: fixturePath('missing-config'), GIT_ALLOW_PROTOCOL: '' }
   const git = (...args) => execFileSync('git', ['-C', root, ...args], { env, encoding: 'utf8' }).trim()
+  // Exercise the actual CLI with a consumer that has one compatibility constant.
+  for (const name of ['sync.mjs', 'registry.mjs', 'sources.json']) {
+    fs.copyFileSync(path.join(path.dirname(sync), name), fixturePath(name))
+  }
+  const originalModule = `github.com/${registry.legacyOwners[0]}/solovey-ui`
+  const compatibility = 'compatibility.go'
+  const legacyDeclaration = `package fixture\n\nconst legacyPanelModule = "${originalModule}"\n`
+  const fixtureConsumers = structuredClone(consumers)
+  fixtureConsumers.contracts.exceptions.push({
+    file: compatibility, reference: originalModule, count: 1, symbol: 'legacyPanelModule', reason: 'Original signed panel identity.',
+  })
+  fs.writeFileSync(fixturePath('consumers.json'), JSON.stringify(fixtureConsumers))
   fs.mkdirSync(path.join(root, '.github', 'workflows'), { recursive: true })
   git('init', '--quiet')
   git('config', 'user.name', 'Fixture')
@@ -125,12 +139,13 @@ test('CLI diff is read-only, writes are scoped and idempotent, drift check fails
   fs.appendFileSync(doc, 'https://github.com/SagerNet/sing-box\n')
   fs.appendFileSync(doc, `https://github.com/${get(registry, 'contracts').repository.toLowerCase()}\n`)
   fs.appendFileSync(doc, `${get(registry, 'contracts').repository}\n`)
+  fs.writeFileSync(path.join(root, compatibility), legacyDeclaration)
   fs.writeFileSync(path.join(root, '.github', 'workflows', 'conformance.yml'), 'name: fixture\n')
   git('add', '.')
   git('commit', '--quiet', '-m', 'Synthetic source checkout')
   const sha = git('rev-parse', 'HEAD')
   const arg = `contracts=${sha}:${root}`
-  const run = (mode, ...args) => spawnSync(process.execPath, [sync, mode, '--worktree', arg, ...args], { env, encoding: 'utf8' })
+  const run = (mode, ...args) => spawnSync(process.execPath, [fixturePath('sync.mjs'), mode, '--worktree', arg, ...args], { env, encoding: 'utf8' })
   const pin = path.join(root, '.github', 'solovey-sources.json')
   const before = git('status', '--porcelain')
 
@@ -146,6 +161,14 @@ test('CLI diff is read-only, writes are scoped and idempotent, drift check fails
   assert.deepEqual(fs.readFileSync(pin), projected)
   const verified = run('--check')
   assert.equal(verified.status, 0, verified.stderr)
+
+  const compatFile = path.join(root, compatibility)
+  fs.writeFileSync(compatFile, `package fixture\n\nimport "${originalModule}"\n`)
+  const importDrift = run('--check')
+  assert.equal(importDrift.status, 1, importDrift.stderr)
+  assert.ok(importDrift.stderr.includes(`${compatibility}:3: unexpected ${originalModule}`), importDrift.stderr)
+  assert.match(importDrift.stderr, /obsolete or changed exception/)
+  fs.writeFileSync(compatFile, legacyDeclaration)
 
   const future = fixturePath('hypothetical.json')
   fs.writeFileSync(future, JSON.stringify({ ...registry, owner: 'ExampleNewOwner' }))

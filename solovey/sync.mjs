@@ -66,12 +66,15 @@ function guard(registry, checkedIn, item) {
   const { root, id, source, consumer } = item
   const issues = []
   const exceptions = new Map()
-  for (const { file, reference, count, reason } of consumer.exceptions ?? []) {
+  for (const { file, reference, count, reason, symbol } of consumer.exceptions ?? []) {
     const key = `${file}\0${reference}`
+    const goSource = typeof file === 'string' && /\.go$/.test(file)
     assert.ok(typeof file === 'string' && typeof reference === 'string' && reference.length && Number.isSafeInteger(count) && count > 0 &&
-      typeof reason === 'string' && reason.trim() && !exceptions.has(key) && !(/\.(go|mod|sum|work)$/.test(file)),
-    `${id}: exceptions require a unique file and literal, count and rationale; Go source and module graphs cannot be exempted`)
-    exceptions.set(key, { left: count })
+      typeof reason === 'string' && reason.trim() && !exceptions.has(key) && !(/\.(mod|sum|work)$/.test(file)) &&
+      (goSource ? typeof symbol === 'string' && /^legacy[A-Z][A-Za-z0-9]*$/.test(symbol) && count === 1 : symbol === undefined),
+    `${id}: exceptions require a unique file, literal, count and rationale; Go allows only named legacy declarations, never imports or module graphs`)
+    const declaration = goSource ? new RegExp(`^\\s*(?:const )?${symbol}\\s*=\\s*"(?:https://)?${escape(reference)}"\\s*$`) : undefined
+    exceptions.set(key, { left: count, declaration })
   }
   const upstreamSlugs = new Set()
   const upstreamModules = new Set()
@@ -114,7 +117,7 @@ function guard(registry, checkedIn, item) {
         paths.fetchModule === reference : paths.repository.toLowerCase() === slug.toLowerCase())))
       if (valid) continue
       const exception = exceptions.get(`${file}\0${reference}`)
-      if (exception?.left > 0) { exception.left--; continue }
+      if (exception?.left > 0 && (!exception.declaration || exception.declaration.test(code))) { exception.left--; continue }
       issues.push(`${id}:${file}:${number}: unexpected ${full}${paths ? ` (canonical repository: ${paths.repository})` : ' (not registered)'}`)
     }
   }
