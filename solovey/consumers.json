@@ -8,6 +8,13 @@
       { "file": "tools/verify-source.mjs", "reference": "github.com/MalenkiySolovey/solovey-backend", "count": 1, "reason": "Original export import identity, used only for reconstructing and verifying immutable historical bytes." }
     ]
   },
+  "component-import-xui": {
+    "fields": ["backend.module", "component-import-xui.module", "contracts.module", "frontend.repository", "host.module"],
+    "exceptions": [
+      { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
+      { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
+    ]
+  },
   "contracts": {
     "fields": ["contracts.module"],
     "exceptions": [
