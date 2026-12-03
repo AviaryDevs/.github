@@ -82,6 +82,9 @@
       { "file": "provenance/module-path-transition.json", "reference": "github.com/MalenkiySolovey/solovey-host", "count": 1, "reason": "Original import identity for byte-exact verification of the extraction record." }
     ]
   },
+  "node": {
+    "fields": ["component-observability-extra.module", "contracts.module", "contracts.repository", "host.module", "host.repository", "node.module"]
+  },
   "product": {
     "fields": [
       "extended-core.fetchModule", "extended-core.module", "extended-core.upstream", "extended-core.web",
