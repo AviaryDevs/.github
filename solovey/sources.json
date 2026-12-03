@@ -1,0 +1,30 @@
+{
+  "$schema": "./sources.schema.json",
+  "version": 1,
+  "forge": "github.com",
+  "owner": "AviaryDevs",
+  "legacyOwners": ["MalenkiySolovey"],
+  "sources": [
+    { "id": "backend", "repo": "solovey-backend", "go": "native" },
+    { "id": "component-blockcheck", "repo": "solovey-component-blockcheck", "go": "native" },
+    { "id": "component-fallback-html", "repo": "solovey-component-fallback-html", "go": "native" },
+    { "id": "component-import-xui", "repo": "solovey-component-import-xui", "go": "native" },
+    { "id": "component-observability-extra", "repo": "solovey-component-observability-extra", "go": "native" },
+    { "id": "component-paid-subscriptions", "repo": "solovey-component-paid-subscriptions", "go": "native" },
+    { "id": "component-remote-outbound-subscriptions", "repo": "solovey-component-remote-outbound-subscriptions", "go": "native" },
+    { "id": "component-server-protection", "repo": "solovey-component-server-protection", "go": "native" },
+    { "id": "component-telegram", "repo": "solovey-component-telegram", "go": "native" },
+    { "id": "component-zapret", "repo": "solovey-component-zapret", "go": "native" },
+    { "id": "contracts", "repo": "solovey-contracts", "go": "native" },
+    { "id": "extended-core", "repo": "sing-box-extended", "go": { "module": "github.com/sagernet/sing-box", "upstream": "shtorm-7/sing-box-extended" } },
+    { "id": "fallback-pages", "repo": "solovey-fallback-pages" },
+    { "id": "frontend", "repo": "solovey-frontend" },
+    { "id": "host", "repo": "solovey-host", "go": "native" },
+    { "id": "node", "repo": "solovey-node", "go": "native" },
+    { "id": "official-core", "repo": "sing-box", "go": { "module": "github.com/sagernet/sing-box", "upstream": "SagerNet/sing-box" } },
+    { "id": "product", "repo": "solovey-ui", "go": "native", "container": true },
+    { "id": "sing", "repo": "sing", "go": { "module": "github.com/sagernet/sing", "upstream": "shtorm-7/sing" } },
+    { "id": "sing-anytls", "repo": "sing-anytls", "go": { "module": "github.com/anytls/sing-anytls", "upstream": "anytls/sing-anytls" } },
+    { "id": "sing-quic", "repo": "sing-quic", "go": { "module": "github.com/sagernet/sing-quic", "upstream": "SagerNet/sing-quic" } }
+  ]
+}

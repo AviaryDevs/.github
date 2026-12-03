@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Solovey public source locations v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "forge", "owner", "legacyOwners", "sources"],
+  "properties": {
+    "$schema": { "const": "./sources.schema.json" },
+    "version": { "const": 1 },
+    "forge": { "const": "github.com" },
+    "owner": { "$ref": "#/$defs/owner" },
+    "legacyOwners": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/owner" } },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "repo"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
+          "repo": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$", "not": { "pattern": "\\.git$" } },
+          "location": {
+            "type": "object", "additionalProperties": false, "required": ["owner", "reason"],
+            "properties": { "owner": { "$ref": "#/$defs/owner" }, "reason": { "type": "string", "minLength": 1 } }
+          },
+          "go": {
+            "oneOf": [
+              { "const": "native" },
+              {
+                "type": "object", "additionalProperties": false, "required": ["module", "upstream"],
+                "properties": {
+                  "module": { "type": "string", "pattern": "^github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" },
+                  "upstream": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" }
+                }
+              }
+            ]
+          },
+          "container": { "const": true }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "owner": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$" }
+  }
+}
