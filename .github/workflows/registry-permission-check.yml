@@ -1,0 +1,36 @@
+name: Container registry permission check
+
+on:
+  push:
+    branches: [codex/aviary-ghcr-migration-check]
+
+permissions: {}
+
+jobs:
+  publish-check:
+    if: github.repository_id == '1480954452' && github.event.created && !github.event.deleted && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      packages: write
+    steps:
+      - name: Publish the isolated placeholder image
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/registry-check.XXXXXXXX")"
+          export DOCKER_CONFIG="$work/docker-config"
+          mkdir "$DOCKER_CONFIG" "$work/context"
+          image=ghcr.io/aviarydevs/solovey-migration-check:parity-20261203
+          printf '%s\n' 'AviaryDevs container registry permission check; no project code.' > "$work/context/registry-check.txt"
+          printf '%s\n' 'FROM scratch' \
+            'LABEL org.opencontainers.image.source="https://github.com/AviaryDevs/.github"' \
+            'COPY registry-check.txt /registry-check.txt' > "$work/context/Dockerfile"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          unset GHCR_TOKEN
+          docker build --pull=false --platform linux/amd64 --provenance=false --sbom=false --tag "$image" "$work/context"
+          docker push "$image" | tee "$work/push.log"
+          digest="$(sed -nE 's/^parity-20261203: digest: (sha256:[0-9a-f]{64}) size: [0-9]+$/\1/p' "$work/push.log")"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          printf 'Published `%s@%s`\n' "${image%:*}" "$digest" >> "$GITHUB_STEP_SUMMARY"
