@@ -15,6 +15,14 @@
       { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
     ]
   },
+  "component-paid-subscriptions": {
+    "fields": ["component-paid-subscriptions.module", "frontend.repository"],
+    "exceptions": [
+      { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
+      { "file": "README.md", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original export attribution with extraction commit." },
+      { "file": "SOURCE_PROVENANCE.json", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable extraction evidence." }
+    ]
+  },
   "contracts": {
     "fields": ["contracts.module"],
     "exceptions": [
