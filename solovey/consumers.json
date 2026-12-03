@@ -9,7 +9,10 @@
     ]
   },
   "component-blockcheck": {
-    "fields": ["component-blockcheck.module", "host.module"]
+    "fields": ["component-blockcheck.module", "host.module"],
+    "exceptions": [
+      { "file": "HOST_UI_PIN.json", "reference": "MalenkiySolovey/solovey-frontend", "count": 1, "reason": "Immutable original Frontend SDK pin; not an active checkout endpoint." }
+    ]
   },
   "component-fallback-html": {
     "fields": ["component-fallback-html.module", "fallback-pages.raw", "host.module", "product.fixtureRepository"],
@@ -69,7 +72,10 @@
     ]
   },
   "component-zapret": {
-    "fields": ["component-zapret.module", "host.module"]
+    "fields": ["component-zapret.module", "host.module"],
+    "exceptions": [
+      { "file": "HOST_UI_PIN.json", "reference": "MalenkiySolovey/solovey-frontend", "count": 1, "reason": "Immutable original Frontend SDK pin; not an active checkout endpoint." }
+    ]
   },
   "contracts": {
     "fields": ["contracts.module"],
