@@ -104,8 +104,7 @@
       { "file": "NOTICE.md", "reference": "github.com/MalenkiySolovey/sing", "count": 1, "reason": "Historical license and source attribution." },
       { "file": "provenance/source-origin.json", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Immutable original export identity." },
       { "file": "qualification/inputs.json", "reference": "raw.githubusercontent.com/MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original admission record; the actual download endpoint is projected." },
-      { "file": "qualification/inputs.json", "reference": "github.com/MalenkiySolovey/solovey-backend", "count": 1, "reason": "Exact Backend pin owned by the historical browser fixture." },
-      { "file": "src/views/Donations.vue", "reference": "github.com/MalenkiySolovey/solovey-ui", "count": 2, "reason": "Current Product and issue tracker remain at this address until Product distribution continuity is verified." }
+      { "file": "qualification/inputs.json", "reference": "github.com/MalenkiySolovey/solovey-backend", "count": 1, "reason": "Exact Backend pin owned by the historical browser fixture." }
     ]
   },
   "host": {

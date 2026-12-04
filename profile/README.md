@@ -16,12 +16,10 @@ Aviary is a home for software projects, shared libraries and technical documenta
 
 | Area | Focus |
 | :--- | :--- |
-| Product | Panel, frontend, backend and remote nodes |
+| [Product](https://github.com/AviaryDevs/solovey-ui) | Panel, frontend, backend and remote nodes |
 | Foundation | Shared contracts and host services |
 | Components | Integrations and extensions |
 | Networking | Upstream sources and network libraries |
-
-The repository catalog will grow as projects move to Aviary.
 
 ## Principles
 
@@ -32,4 +30,4 @@ The repository catalog will grow as projects move to Aviary.
 
 ---
 
-**Aviary** — независимая разработка программного обеспечения, сетевых инструментов и инфраструктуры. Первое направление — экосистема Solovey. Репозитории будут появляться по мере переноса проектов.
+**Aviary** — независимая разработка программного обеспечения, сетевых инструментов и инфраструктуры. Первое направление — экосистема Solovey.
