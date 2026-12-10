@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "goImports": {
+    "backend": ["contracts", "host"],
+    "component-blockcheck": ["host"],
+    "component-fallback-html": ["host"],
+    "component-import-xui": ["backend", "contracts", "host"],
+    "component-observability-extra": ["host"],
+    "component-paid-subscriptions": ["backend", "host"],
+    "component-remote-outbound-subscriptions": ["host"],
+    "component-server-protection": ["host"],
+    "component-telegram": ["host"],
+    "component-zapret": ["host"],
+    "contracts": [],
+    "host": ["contracts"],
+    "node": ["component-observability-extra", "contracts", "extended-core", "host", "official-core", "platform", "runtime", "sing", "sing-anytls", "sing-quic"],
+    "platform": ["host"],
+    "product": ["backend", "component-blockcheck", "component-fallback-html", "component-import-xui", "component-observability-extra", "component-paid-subscriptions", "component-remote-outbound-subscriptions", "component-server-protection", "component-telegram", "component-zapret", "contracts", "extended-core", "host", "official-core", "platform", "runtime", "sing", "sing-anytls", "sing-quic"],
+    "runtime": ["extended-core", "host", "official-core", "platform", "sing", "sing-anytls", "sing-quic"]
+  }
+}

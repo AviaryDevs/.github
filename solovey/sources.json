@@ -22,7 +22,9 @@
     { "id": "host", "repo": "solovey-host", "go": "native" },
     { "id": "node", "repo": "solovey-node", "go": "native" },
     { "id": "official-core", "repo": "sing-box", "go": { "module": "github.com/sagernet/sing-box", "upstream": "SagerNet/sing-box" } },
+    { "id": "platform", "repo": "solovey-platform", "go": "native" },
     { "id": "product", "repo": "solovey-ui", "go": "native", "container": true },
+    { "id": "runtime", "repo": "solovey-runtime", "go": "native" },
     { "id": "sing", "repo": "sing", "go": { "module": "github.com/sagernet/sing", "upstream": "shtorm-7/sing" } },
     { "id": "sing-anytls", "repo": "sing-anytls", "go": { "module": "github.com/anytls/sing-anytls", "upstream": "anytls/sing-anytls" } },
     { "id": "sing-quic", "repo": "sing-quic", "go": { "module": "github.com/sagernet/sing-quic", "upstream": "SagerNet/sing-quic" } }

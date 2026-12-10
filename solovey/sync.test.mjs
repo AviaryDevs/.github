@@ -6,9 +6,11 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { locations, project, validateRegistry } from './registry.mjs'
+import { checkGoPackageGraph, parseGoPackageGraph, validateDependencyPolicy } from './go-dependencies.mjs'
 
 const registry = validateRegistry(JSON.parse(fs.readFileSync(new URL('./sources.json', import.meta.url))))
 const consumers = JSON.parse(fs.readFileSync(new URL('./consumers.json', import.meta.url)))
+const policy = JSON.parse(fs.readFileSync(new URL('./dependency-policy.json', import.meta.url)))
 const sync = fileURLToPath(new URL('./sync.mjs', import.meta.url))
 const fields = consumers.contracts.fields
 const get = (registry, id) => locations(registry, registry.sources.find(source => source.id === id))
@@ -63,6 +65,31 @@ test('onboarding and a reviewed endpoint exception leave unrelated consumer pins
   assert.equal(get(future, 'new-public-source').repository, `${registry.owner}/solovey-new-public-source`)
 })
 
+test('resolved imports reject an actual reverse edge and local replacement', () => {
+  const row = (id, name, fields = {}) => {
+    const Path = get(registry, id).module
+    return { ImportPath: `${Path}/${name}`, Module: { Path }, ...fields }
+  }
+  const host = row('host', 'hostref')
+  const platform = row('platform', 'capability', { Imports: [host.ImportPath] })
+  const runtime = row('runtime', 'network/planner', { Imports: [platform.ImportPath] })
+  runtime.Module.Main = true
+  const graph = parseGoPackageGraph([host, platform, runtime].map(pkg => JSON.stringify(pkg, null, '\t')).join('\r\n'))
+  assert.deepEqual(checkGoPackageGraph(registry, policy, 'runtime', graph), ['platform -> host', 'runtime -> platform'])
+  const panel = row('product', 'internal/authority')
+  graph.push(panel)
+  graph[1].Imports.push(panel.ImportPath)
+  assert.throws(() => checkGoPackageGraph(registry, policy, 'runtime', graph), /forbidden Go dependency platform -> product/)
+  graph[1].Imports.pop()
+  graph[1].Module.Replace = { Path: '../platform' }
+  assert.throws(() => checkGoPackageGraph(registry, policy, 'runtime', graph), /local replacement/)
+  graph[1].Module.Replace = { Path: `github.com/${registry.legacyOwners[0]}/solovey-platform`, Version: 'v0.1.0' }
+  assert.throws(() => checkGoPackageGraph(registry, policy, 'runtime', graph), /retired Go module source/)
+  const cyclic = structuredClone(policy)
+  cyclic.goImports.host.push('platform')
+  assert.throws(() => validateDependencyPolicy(registry, cyclic), /cyclic Go dependency policy/)
+})
+
 test('historical fixture checkout is independent of canonical module and release endpoints', () => {
   const stage = structuredClone(registry)
   const product = stage.sources.find(source => source.id === 'product')
@@ -113,7 +140,7 @@ test('CLI diff is read-only, writes are scoped and idempotent, drift check fails
   const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: fixturePath('missing-config'), GIT_ALLOW_PROTOCOL: '' }
   const git = (...args) => execFileSync('git', ['-C', root, ...args], { env, encoding: 'utf8' }).trim()
   // Exercise the actual CLI with a consumer that has one compatibility constant.
-  for (const name of ['sync.mjs', 'registry.mjs', 'sources.json']) {
+  for (const name of ['sync.mjs', 'registry.mjs', 'go-dependencies.mjs', 'sources.json']) {
     fs.copyFileSync(path.join(path.dirname(sync), name), fixturePath(name))
   }
   const originalModule = `github.com/${registry.legacyOwners[0]}/solovey-ui`
