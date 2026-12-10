@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { locations, project, validateRegistry } from './registry.mjs'
+import { checkGoPackageGraph, parseGoPackageGraph } from './go-dependencies.mjs'
 
 const projectionFile = '.github/solovey-sources.json'
 const json = file => JSON.parse(readFileSync(file, 'utf8'))
@@ -136,12 +137,25 @@ function main() {
   const { values } = parseArgs({ options: {
     worktree: { type: 'string', multiple: true, short: 'r' },
     registry: { type: 'string' },
+    'go-graph': { type: 'string', multiple: true },
     check: { type: 'boolean' }, diff: { type: 'boolean' }, write: { type: 'boolean' },
   } })
   assert.equal([values.check, values.diff, values.write].filter(Boolean).length, 1, 'choose exactly one of --check, --diff or --write')
-  assert.ok(values.worktree?.length, 'specify at least one --worktree ID=FULL_COMMIT:PATH')
   const checkedIn = validateRegistry(json(config('./sources.json')))
   const registry = values.registry ? validateRegistry(json(values.registry)) : checkedIn
+  if (values['go-graph']) {
+    assert.ok(values.check && !values.worktree && !values.registry, 'use --go-graph with --check and the reviewed registry only')
+    const policy = json(config('./dependency-policy.json'))
+    for (const input of values['go-graph']) {
+      const match = /^([a-z0-9-]+)=(.+)$/.exec(input)
+      assert.ok(match, 'expected --go-graph ID=PATH')
+      const [, id, file] = match
+      const edges = checkGoPackageGraph(registry, policy, id, parseGoPackageGraph(readFileSync(file, 'utf8')))
+      console.log(`${id}: Go package directions verified${edges.length ? `\n${edges.join('\n')}` : ''}`)
+    }
+    return
+  }
+  assert.ok(values.worktree?.length, 'specify at least one --worktree ID=FULL_COMMIT:PATH')
   const consumers = json(config('./consumers.json'))
   const plans = values.worktree.map(value => projectionPlan(registry, consumers, verifiedCheckout(registry, checkedIn, value)))
   assert.equal(new Set(plans.map(p => p.id)).size, plans.length, 'duplicate worktree ID')

@@ -116,11 +116,17 @@
     ]
   },
   "node": {
-    "fields": ["component-observability-extra.module", "contracts.module", "contracts.repository", "host.module", "host.repository", "node.module"]
+    "fields": ["component-observability-extra.module", "contracts.module", "contracts.repository", "host.module", "host.repository", "node.module", "platform.module", "runtime.module"]
+  },
+  "platform": {
+    "fields": ["host.module", "platform.module"]
+  },
+  "runtime": {
+    "fields": ["host.module", "platform.module", "runtime.module"]
   },
   "product": {
     "fields": [
-      "backend.module", "contracts.module", "frontend.repository", "host.module", "node.module",
+      "backend.module", "contracts.module", "frontend.repository", "host.module", "node.module", "platform.module", "runtime.module",
       "component-blockcheck.module", "component-fallback-html.module", "component-import-xui.module",
       "component-observability-extra.module", "component-paid-subscriptions.module",
       "component-remote-outbound-subscriptions.module", "component-server-protection.module",

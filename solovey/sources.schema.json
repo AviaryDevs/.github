@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Solovey public source locations v1",
+  "description": "Repository addresses, including native Platform and Runtime modules. Build dependency directions and immutable version selection are separate.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "forge", "owner", "legacyOwners", "sources"],
