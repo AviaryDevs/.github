@@ -72,7 +72,7 @@
     ]
   },
   "component-zapret": {
-    "fields": ["component-zapret.module", "host.module"],
+    "fields": ["component-zapret.module", "host.module", "platform.module", "runtime.module"],
     "exceptions": [
       { "file": "HOST_UI_PIN.json", "reference": "MalenkiySolovey/solovey-frontend", "count": 1, "reason": "Immutable original Frontend SDK pin; not an active checkout endpoint." }
     ]

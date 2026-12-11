@@ -85,6 +85,16 @@ test('resolved imports reject an actual reverse edge and local replacement', () 
   assert.throws(() => checkGoPackageGraph(registry, policy, 'runtime', graph), /local replacement/)
   graph[1].Module.Replace = { Path: `github.com/${registry.legacyOwners[0]}/solovey-platform`, Version: 'v0.1.0' }
   assert.throws(() => checkGoPackageGraph(registry, policy, 'runtime', graph), /retired Go module source/)
+  const binding = row('component-zapret', 'binding/nftables', { Imports: [host.ImportPath, platform.ImportPath, runtime.ImportPath] })
+  graph[1].Module.Replace = undefined
+  delete graph[2].Module.Main
+  binding.Module.Main = true
+  graph.push(binding)
+  assert.deepEqual(checkGoPackageGraph(registry, policy, 'component-zapret', graph), [
+    'component-zapret -> host', 'component-zapret -> platform', 'component-zapret -> runtime', 'platform -> host', 'runtime -> platform'
+  ])
+  binding.Imports.push(panel.ImportPath)
+  assert.throws(() => checkGoPackageGraph(registry, policy, 'component-zapret', graph), /forbidden Go dependency component-zapret -> product/)
   const cyclic = structuredClone(policy)
   cyclic.goImports.host.push('platform')
   assert.throws(() => validateDependencyPolicy(registry, cyclic), /cyclic Go dependency policy/)

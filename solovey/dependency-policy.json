@@ -10,7 +10,7 @@
     "component-remote-outbound-subscriptions": ["host"],
     "component-server-protection": ["host"],
     "component-telegram": ["host"],
-    "component-zapret": ["host"],
+    "component-zapret": ["host", "platform", "runtime"],
     "contracts": [],
     "host": ["contracts"],
     "node": ["component-observability-extra", "contracts", "extended-core", "host", "official-core", "platform", "runtime", "sing", "sing-anytls", "sing-quic"],
