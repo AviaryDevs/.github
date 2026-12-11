@@ -8,7 +8,7 @@
     "component-observability-extra": ["host"],
     "component-paid-subscriptions": ["backend", "host"],
     "component-remote-outbound-subscriptions": ["host"],
-    "component-server-protection": ["host"],
+    "component-server-protection": ["host", "platform", "runtime"],
     "component-telegram": ["host"],
     "component-zapret": ["host", "platform", "runtime"],
     "contracts": [],

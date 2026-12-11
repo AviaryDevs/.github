@@ -95,6 +95,20 @@ test('resolved imports reject an actual reverse edge and local replacement', () 
   ])
   binding.Imports.push(panel.ImportPath)
   assert.throws(() => checkGoPackageGraph(registry, policy, 'component-zapret', graph), /forbidden Go dependency component-zapret -> product/)
+  graph.pop()
+  const protection = row('component-server-protection', 'service/artifacts', {
+    Imports: [host.ImportPath, platform.ImportPath, runtime.ImportPath],
+  })
+  protection.Module.Main = true
+  graph.push(protection)
+  assert.deepEqual(checkGoPackageGraph(registry, policy, 'component-server-protection', graph), [
+    'component-server-protection -> host', 'component-server-protection -> platform',
+    'component-server-protection -> runtime', 'platform -> host', 'runtime -> platform',
+  ])
+  const backend = row('backend', 'storage/sqlite')
+  graph.push(backend)
+  protection.Imports.push(backend.ImportPath)
+  assert.throws(() => checkGoPackageGraph(registry, policy, 'component-server-protection', graph), /forbidden Go dependency component-server-protection -> backend/)
   const cyclic = structuredClone(policy)
   cyclic.goImports.host.push('platform')
   assert.throws(() => validateDependencyPolicy(registry, cyclic), /cyclic Go dependency policy/)
