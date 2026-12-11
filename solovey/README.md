@@ -35,7 +35,12 @@ file to `node solovey/sync.mjs --check --go-graph runtime=/path/to/runtime.json`
 from this checkout. Use repeated inputs for a matrix. The command does not
 execute Go or rewrite pins; it checks resolved package edges including tests.
 Core copies are resolved separately from their original shared import path.
-The graph proof does not check Frontend SDK and artifact producer directions.
+The graph proof covers Go imports. Frontend SDK and artifact producers have
+separate source checks.
+
+Zapret's Linux `binding/nftables` consumes Runtime's admitted Planner types
+and the Platform APIs for route and process observations and nftables proofs.
+Product supplies the installed broker entrypoint and its authority.
 
 Owner module requirements are tested library minima. Build roots select
 versions through Go MVS and their own explicit provider replacements; a release
