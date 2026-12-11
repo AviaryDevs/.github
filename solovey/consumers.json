@@ -56,7 +56,7 @@
     ]
   },
   "component-server-protection": {
-    "fields": ["component-server-protection.module", "host.module", "product.fixtureRepository"],
+    "fields": ["component-server-protection.module", "host.module", "platform.module", "product.fixtureRepository", "runtime.module"],
     "exceptions": [
       { "file": "HOST_UI_PIN.json", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Historical SDK source identity; the checkout address is projected separately." },
       { "file": "NOTICE", "reference": "MalenkiySolovey/solovey-ui", "count": 1, "reason": "Original source credit." },
